@@ -1,0 +1,5 @@
+- type: stepTriggerType
+  id: BearTrap
+
+- type: stepTriggerType
+  id: Tripwire

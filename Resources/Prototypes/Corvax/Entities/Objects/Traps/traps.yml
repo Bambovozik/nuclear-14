@@ -1,0 +1,177 @@
+- type: entity
+  id: N14BearTrap
+  name: bear trap
+  description: A stamped steel jaw trap. It can be carried folded, set on the floor and picked back up; step on it and it will hold you until someone pries it open.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: MovedByPressure
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+      trigger:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: Sprite
+    drawdepth: Items
+    sprite: Corvax/Objects/Traps/kapkan.rsi
+    layers:
+    - state: open
+      map: [ "base" ]
+  - type: Item
+    size: Small
+    sprite: Corvax/Objects/Traps/kapkan_inhand.rsi
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BearTrapVisuals.Base:
+        base:
+          Open: { state: open }
+          Closed: { state: closed }
+          Broken: { state: broken }
+  - type: StepTrigger
+    triggerGroups:
+      types:
+      - BearTrap
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.1
+    stepOn: true
+  - type: BearTrap
+    damage:
+      types:
+        Piercing: 20
+        Blunt: 10
+    openTime: 3.5
+  - type: Construction
+    graph: N14BearTrapGraph
+    node: trap
+
+- type: entity
+  id: N14Tripwire
+  name: tripwire
+  description: A thin wire with a trigger. A gun or an explosive can be attached to it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: MovedByPressure
+  - type: Physics
+    bodyType: Static
+    fixedRotation: true
+  - type: Fixtures
+    fixtures:
+      trigger:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.15,-0.45,0.15,0.45"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: Sprite
+    drawdepth: Items
+    sprite: Corvax/Objects/Traps/rastyazhka.rsi
+    layers:
+    - state: rastyazhka_end_north
+      map: [ "base" ]
+    - state: rastyazhka_middle_horizontal
+      visible: false
+      offset: "1,0"
+      map: [ "enum.TripwireVisualLayers.Middle1" ]
+    - state: rastyazhka_middle_horizontal
+      visible: false
+      offset: "2,0"
+      map: [ "enum.TripwireVisualLayers.Middle2" ]
+  - type: ContainerContainer
+    containers:
+      tripwire_payload: !type:ContainerSlot
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.TripwireVisuals.Visual:
+        base:
+          EndNorth: { state: rastyazhka_end_north }
+          EndEast: { state: rastyazhka_end_east }
+          EndSouth: { state: rastyazhka_end_south }
+          EndWest: { state: rastyazhka_end_west }
+          GunNorth: { state: rastyazhka_gun_north }
+          GunEast: { state: rastyazhka_gun_east }
+          GunSouth: { state: rastyazhka_gun_south }
+          GunWest: { state: rastyazhka_gun_west }
+          TntNorth: { state: rastyazhka_tnt_north }
+          TntEast: { state: rastyazhka_tnt_east }
+          TntSouth: { state: rastyazhka_tnt_south }
+          TntWest: { state: rastyazhka_tnt_west }
+  - type: StepTrigger
+    triggerGroups:
+      types:
+      - Tripwire
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.1
+    stepOn: true
+  - type: Tripwire
+  - type: Construction
+    graph: N14TripwireGraph
+    node: wire
+
+- type: entity
+  id: N14TripwireTriggerProxy
+  name: tripwire continuation
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Physics
+    bodyType: Static
+    fixedRotation: true
+  - type: Fixtures
+    fixtures:
+      trigger:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: StepTrigger
+    triggerGroups:
+      types:
+      - Tripwire
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.1
+    stepOn: true
+  - type: TripwireTriggerProxy
+
+- type: entity
+  id: N14TripwireString
+  parent: BaseItem
+  name: tripwire string
+  description: Click between two walls to place a single tripwire, or hold the left mouse button and drag from one wall to the other to stretch one up to three tiles. The payload is mounted on the starting wall.
+  components:
+  - type: Sprite
+    sprite: Corvax/Objects/Traps/rastyazhka.rsi
+    layers:
+    - state: rastyazhka_rope_icon
+  - type: TripwireString
+    segmentProto: N14Tripwire
+    maxLength: 3
+  - type: Construction
+    graph: N14TripwireStringGraph
+    node: string

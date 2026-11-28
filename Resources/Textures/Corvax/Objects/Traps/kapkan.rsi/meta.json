@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "license": "All rights reserved",
+    "copyright": "Sprites supplied for the Nuclear-14 trap set",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "open"
+        },
+        {
+            "name": "closed"
+        },
+        {
+            "name": "broken"
+        }
+    ]
+}

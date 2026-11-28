@@ -1,0 +1,27 @@
+- type: construction
+  name: bear trap
+  id: N14BearTrapRecipe
+  graph: N14BearTrapGraph
+  startNode: start
+  targetNode: trap
+  category: construction-category-weapons
+  description: A portable jaw trap. Carry it folded, set it on the floor and fold it back up when you are done. Snaps shut on whoever steps on it.
+  icon:
+    sprite: Corvax/Objects/Traps/kapkan.rsi
+    state: closed
+  objectType: Item
+  hide: false
+
+- type: construction
+  name: tripwire string
+  id: N14TripwireStringRecipe
+  graph: N14TripwireStringGraph
+  startNode: start
+  targetNode: string
+  category: construction-category-weapons
+  description: A spool of string. Click between two walls to place a single tripwire, or drag from one wall to the other to stretch a line up to three tiles long.
+  icon:
+    sprite: Corvax/Objects/Traps/rastyazhka.rsi
+    state: rastyazhka_rope_icon
+  objectType: Item
+  hide: false

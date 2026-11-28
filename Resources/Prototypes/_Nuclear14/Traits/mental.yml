@@ -12,6 +12,9 @@
               - Landmine
               - Mousetrap
               - SlipEntity
+              # Sapper perk: always spots and avoids traps.
+              - BearTrap
+              - Tripwire
 
 - type: trait
   id: N14Pickpocket

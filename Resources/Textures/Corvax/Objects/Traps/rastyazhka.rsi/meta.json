@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "license": "All rights reserved",
+    "copyright": "Sprites supplied for the Nuclear-14 trap set",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        { "name": "rastyazhka_end_north" },
+        { "name": "rastyazhka_end_east" },
+        { "name": "rastyazhka_end_south" },
+        { "name": "rastyazhka_end_west" },
+        { "name": "rastyazhka_end_icon" },
+        { "name": "rastyazhka_gun_north" },
+        { "name": "rastyazhka_gun_east" },
+        { "name": "rastyazhka_gun_south" },
+        { "name": "rastyazhka_gun_west" },
+        { "name": "rastyazhka_gun_icon" },
+        { "name": "rastyazhka_tnt_north" },
+        { "name": "rastyazhka_tnt_east" },
+        { "name": "rastyazhka_tnt_south" },
+        { "name": "rastyazhka_tnt_west" },
+        { "name": "rastyazhka_tnt_icon" },
+        { "name": "rastyazhka_middle_horizontal" },
+        { "name": "rastyazhka_middle_vertical" },
+        { "name": "rastyazhka_rope_icon" }
+    ]
+}

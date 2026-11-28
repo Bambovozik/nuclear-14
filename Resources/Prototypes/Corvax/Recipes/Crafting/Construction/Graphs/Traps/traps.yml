@@ -1,0 +1,95 @@
+- type: constructionGraph
+  id: N14BearTrapGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: trap
+      steps:
+      - material: Steel
+        amount: 10
+        doAfter: 1.5
+      - material: Cable
+        amount: 5
+        doAfter: 0.5
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+  - node: trap
+    entity: N14BearTrap
+    edges:
+    - to: start
+      steps:
+      - tool: Prying
+        doAfter: 1.5
+      completed:
+      - !type:GivePrototype
+        prototype: SheetSteel1
+        amount: 10
+      - !type:GivePrototype
+        prototype: CableApcStack1
+        amount: 5
+      - !type:DeleteEntity {}
+
+- type: constructionGraph
+  id: N14TripwireGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: wire
+      steps:
+      - material: Cable
+        amount: 2
+        doAfter: 1
+      - material: Steel
+        amount: 1
+        doAfter: 0.5
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+  - node: wire
+    entity: N14Tripwire
+    edges:
+    - to: start
+      steps:
+      - tool: Prying
+        doAfter: 1.5
+      completed:
+      - !type:GivePrototype
+        prototype: CableApcStack1
+        amount: 2
+      - !type:GivePrototype
+        prototype: SheetSteel1
+        amount: 1
+      - !type:DeleteEntity {}
+
+- type: constructionGraph
+  id: N14TripwireStringGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: string
+      steps:
+      - material: Cable
+        amount: 1
+        doAfter: 0.5
+      - material: Cloth
+        amount: 1
+        doAfter: 0.5
+  - node: string
+    entity: N14TripwireString
+    edges:
+    - to: start
+      steps:
+      - tool: Prying
+        doAfter: 0.5
+      completed:
+      - !type:GivePrototype
+        prototype: CableApcStack1
+        amount: 1
+      - !type:GivePrototype
+        prototype: MaterialCloth1
+        amount: 1
+      - !type:DeleteEntity {}

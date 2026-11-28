@@ -1,0 +1,8 @@
+- type: alert
+  id: TrappedByBearTrap
+  onClick: !type:OpenBearTrap { }
+  icons:
+  - sprite: /Textures/Interface/Alerts/ensnared.rsi
+    state: ensnared
+  name: alerts-trapped-by-bear-trap-name
+  description: alerts-trapped-by-bear-trap-desc
